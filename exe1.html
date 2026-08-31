@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exe 1</title>
+    <script type="text/javascript">
+        class ContaBancaria {
+            #saldo = 0;
+        
+            constructor(saldoInicial = 0) {
+                if (saldoInicial >= 0) {
+                    this.#saldo = saldoInicial;
+                } else {
+                    console.log("Saldo inicial inválido.");
+                }
+            }
+        
+            depositar(valor) {
+                if (valor > 0) {
+                    this.#saldo += valor;
+                } else {
+                    console.log("Valor de depósito inválido.");
+                }
+            }
+        
+            sacar(valor) {
+                if (valor <= 0) {
+                    console.log("Valor de saque inválido.");
+                } else if (valor > this.#saldo) {
+                    console.log("Saldo insuficiente.");
+                } else {
+                    this.#saldo -= valor;
+                }
+            }
+        
+            get saldo() {
+                return this.#saldo.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+            }
+        }
+        
+        const conta = new ContaBancaria(0)
+        console.log("Saldo inicial:", conta.saldo)
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>
